@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>The Grand Vault — Deluxe Auction Party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b12;--panel:#111725;--panel2:#171f30;--line:rgba(245,190,78,.22);--gold:#f3bd55;--gold2:#ffe4a3;--mint:#5ce0b0;--red:#ff687d;--blue:#7dbbff;--text:#f7f5ef;--muted:#9aa6ba;--shadow:0 24px 70px #0008}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% -10%,#533817 0,transparent 37%),radial-gradient(ellipse at 100% 80%,#10293a 0,transparent 34%),linear-gradient(180deg,#0a0d15,#070910 70%);overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.38;cursor:not-allowed;filter:saturate(.45)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.display{font-family:Cinzel,serif}.muted{color:var(--muted)}.gold{color:var(--gold)}.hidden{display:none!important}.wrap{width:min(1160px,100% - 32px);margin:0 auto;padding:20px 0 44px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #e9b85c77;border-radius:14px;background:linear-gradient(145deg,#382710,#17121a);box-shadow:0 0 28px #e9aa3b22;font-size:22px}.brand-name{font:800 14px Cinzel,serif;letter-spacing:.13em}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:3px}.status-chip,.eyebrow,.tag{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff19;border-radius:999px;padding:7px 11px;background:#111827a8;color:#c4cede;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}.screen{display:none;animation:rise .35s ease}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}.hero{text-align:center;padding:42px 0 28px}.hero-seal{width:104px;height:104px;margin:0 auto 20px;border-radius:32px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 35% 25%,#6c4b1f,#211a17 65%);border:1px solid #f0bc5c66;box-shadow:0 0 70px #e9ab3b20,inset 0 1px #fff4}.hero h1{font:900 clamp(38px,8vw,76px)/1.04 Cinzel,serif;letter-spacing:.035em;margin:0;background:linear-gradient(110deg,#fff0c3,#e7ae45 48%,#fff0ba);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 55px #e8a83d20}.hero p{max-width:650px;margin:18px auto 0;color:#aeb9ca;font-size:15px;line-height:1.7}.hero .eyebrow{color:#f5ce83;border-color:#d8a74b55;background:#6c481b22;margin-bottom:18px}.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1050px;margin:28px auto}.mode-card,.panel{background:linear-gradient(145deg,rgba(24,31,46,.96),rgba(13,18,29,.97));border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px #ffffff0b;border-radius:23px}.mode-card{padding:23px;text-align:left;color:var(--text);transition:.2s;position:relative;overflow:hidden}.mode-card:before{content:'';position:absolute;inset:auto -30px -90px auto;width:180px;height:180px;background:#eeb34c12;border-radius:50%;filter:blur(3px)}.mode-card:hover{transform:translateY(-3px);border-color:#f3bd5599;box-shadow:0 25px 60px #0009,0 0 32px #e9b75b13}.mode-icon{font-size:34px;margin-bottom:14px}.mode-label{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.16em}.mode-card h2{font:800 20px Cinzel,serif;margin:8px 0}.mode-card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.join-panel{max-width:850px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1.1fr 1fr auto;gap:12px;align-items:end}.field-group label{display:block;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}.field{width:100%;border-radius:13px;border:1px solid #ffffff20;background:#080d17;color:#fff;padding:13px 14px;outline:none}.field:focus{border-color:#e8b450;box-shadow:0 0 0 3px #e8b45018}.code-field{text-transform:uppercase;letter-spacing:.25em;font-weight:900;text-align:center}.btn{border:0;border-radius:13px;padding:13px 17px;font-weight:900;transition:transform .15s,filter .15s,box-shadow .15s}.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.btn:active:not(:disabled){transform:scale(.98)}.btn-gold{background:linear-gradient(120deg,#ffe09a,#e5a93e);color:#211607;box-shadow:0 8px 25px #e6aa3a24}.btn-dark{background:#202a3b;color:#e6edf7;border:1px solid #ffffff13}.btn-green{background:linear-gradient(120deg,#77f0c4,#30b887);color:#05261b}.btn-red{background:linear-gradient(120deg,#ff8a98,#dc425e);color:#300912}.btn-blue{background:linear-gradient(120deg,#a4d1ff,#5b9df1);color:#071b32}.btn-small{padding:9px 12px;font-size:11px}.form-shell{max-width:560px;margin:35px auto;padding:26px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.section-head h2{font:800 25px Cinzel,serif;margin:5px 0 0}.back{border:0;background:transparent;color:var(--muted);font-weight:800;padding:6px 0}.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}.helper{font-size:11px;line-height:1.6;color:var(--muted)}.lobby-head,.game-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 19px;margin-bottom:16px}.vault-title{font:800 20px Cinzel,serif;color:var(--gold)}.room-panel{padding:25px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden}.room-panel:before{content:'';position:absolute;width:280px;height:140px;background:#dba64212;filter:blur(38px);left:50%;top:-90px;transform:translateX(-50%)}.room-code{font:900 clamp(44px,10vw,68px)/1 Cinzel,serif;letter-spacing:.22em;color:#ffe2a0;text-shadow:0 0 32px #e9b64c3b;margin:12px 0}.room-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.players-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.player-card{background:linear-gradient(145deg,#182234,#101724);border:1px solid #ffffff17;border-radius:18px;padding:18px;min-height:135px}.player-avatar{font-size:28px}.player-name{font-weight:900;margin-top:8px}.player-meta{font-size:11px;color:var(--muted);margin-top:5px}.wallet-small{font-weight:900;color:var(--mint);font-size:13px;margin-top:11px}.lobby-bottom{padding:20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:15px}.lobby-bottom p{max-width:650px;margin:0;font-size:12px;line-height:1.65;color:var(--muted)}.game-topline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.game-head{margin-bottom:14px}.game-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:15px;align-items:start}.stage{padding:clamp(18px,3vw,30px);text-align:center;position:relative;overflow:hidden}.stage:after{content:'';position:absolute;inset:auto 10% -140px;height:220px;background:#e9b34a13;filter:blur(55px);pointer-events:none}.stage-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}.rarity{border-radius:99px;border:1px solid;padding:7px 11px;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.rarity.Common{color:#c5cfdf;border-color:#a9b4c355;background:#a9b4c31a}.rarity.Rare{color:#87d7ff;border-color:#5bc5ff66;background:#38bdf81a}.rarity.Epic{color:#d9a5ff;border-color:#c084fc66;background:#a855f71a}.rarity.Legendary{color:#ffe09a;border-color:#f4bd5e88;background:#f4bd5e1c}.category{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:900;text-transform:uppercase}.timer-pill{font-variant-numeric:tabular-nums;border-radius:99px;background:#080d17;border:1px solid #ffffff1c;padding:7px 11px;font-size:12px;font-weight:900;min-width:53px}.timer-pill.urgent{color:var(--red);border-color:#ff687d88;box-shadow:0 0 18px #ff687d22}.timer-track{height:7px;border-radius:99px;background:#080d17;margin:14px 0 20px;overflow:hidden}.timer-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#55dca8,#f1bc57,#fa667d);transition:width .25s linear}.item-emoji{font-size:clamp(70px,11vw,112px);line-height:1.1;margin:8px 0 9px;filter:drop-shadow(0 14px 18px #0008);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}.item-name{font:800 clamp(23px,4vw,36px)/1.2 Cinzel,serif;margin:0}.item-desc{max-width:560px;margin:10px auto 18px;color:var(--muted);font-size:13px;line-height:1.65}.price-card{background:linear-gradient(145deg,#08131a,#0b1720);border:1px solid #45d7a733;border-radius:18px;padding:17px;position:relative;z-index:1}.price-label{font-size:9px;letter-spacing:.16em;color:#8fa9a2;font-weight:900;text-transform:uppercase}.price-value{font:900 clamp(34px,6vw,54px)/1.15 'DM Sans',sans-serif;color:var(--mint);font-variant-numeric:tabular-nums;margin:4px 0}.price-sub{font-size:11px;color:#f4ce83;font-weight:800}.auctioneer{margin-top:13px;background:#f2b94d10;border:1px solid #f2b94d28;color:#f3d49c;padding:11px 14px;border-radius:14px;font-size:12px;line-height:1.55;position:relative;z-index:1}.sold-banner{margin-top:12px;padding:12px;border:1px solid #52dfad77;background:#0c3328;border-radius:14px;color:#94f6cf;font-weight:900;font-size:13px;position:relative;z-index:1}.side-stack{display:grid;gap:13px}.wallet-panel,.players-panel,.controls-panel,.feed-panel{padding:17px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel-title h3{margin:0;font-size:13px;font-weight:900}.mini-tag{font-size:9px;font-weight:900;letter-spacing:.12em;color:var(--mint);border:1px solid #5ce0b044;background:#5ce0b411;border-radius:99px;padding:5px 8px}.wallet-amount{font-size:30px;line-height:1.1;font-weight:900;color:var(--mint);font-variant-numeric:tabular-nums}.wallet-caption{font-size:10px;color:var(--muted);margin-top:5px}.collection{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.collection-item{font-size:10px;background:#ffffff0b;border:1px solid #ffffff14;padding:6px 8px;border-radius:9px}.collection-empty{font-size:11px;color:var(--muted)}.players-list{display:grid;gap:8px}.player-row{display:flex;align-items:center;gap:9px;padding:10px;border-radius:13px;background:#0b111d;border:1px solid #ffffff0e}.player-row.leading{border-color:#5ce0b066;background:#09261f}.player-row.folded{opacity:.5}.row-avatar{font-size:20px}.row-info{min-width:0;flex:1}.row-name{font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row-sub{font-size:9px;color:var(--muted);margin-top:3px}.row-cash{font-size:11px;color:var(--mint);font-weight:900;text-align:right}.controls-panel{margin-top:14px}.bid-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.bid-btn{padding:13px 6px;border-radius:13px;border:1px solid #ffffff16;background:#192437;color:#f3f6fa;font-weight:900}.bid-btn strong{display:block;font-size:14px}.bid-btn span{display:block;font-size:9px;opacity:.7;margin-top:4px}.bid-btn.primary{background:linear-gradient(140deg,#ffe09a,#dfa43a);color:#281b08;border:0}.bid-btn.max{background:linear-gradient(140deg,#ff8a98,#da3f5a);color:#300912;border:0}.control-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.bid-help{font-size:10px;color:var(--muted);margin:12px 0 0;min-height:15px}.host-controls{border-top:1px solid #ffffff14;margin-top:15px;padding-top:13px;display:flex;gap:8px}.host-controls .btn{flex:1}.feed{display:grid;gap:8px;max-height:170px;overflow:auto}.feed-line{font-size:10px;color:#b8c5d6;padding-left:10px;border-left:2px solid #d5a34866;line-height:1.5}.feed-line b{color:#f5d18a}.display-note{padding:17px;border:1px dashed #e6b45c55;background:#e7b54b0b;color:#ebd2a1;border-radius:15px;font-size:12px;line-height:1.6}.final-hero{text-align:center;padding:28px 15px;margin-bottom:16px}.trophy{font-size:56px}.final-hero h2{font:900 clamp(30px,6vw,50px) Cinzel,serif;color:var(--gold2);margin:9px 0}.final-grid{display:grid;gap:11px}.final-card{padding:17px;display:flex;gap:14px;align-items:flex-start}.rank{font-size:30px}.final-card-main{flex:1;min-width:0}.final-name{font-weight:900;font-size:17px}.final-stats{font-size:11px;color:var(--muted);margin-top:5px}.final-items{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.modal-backdrop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:50;padding:18px}.modal{width:min(440px,100%);padding:24px;text-align:center}.toast{position:fixed;z-index:100;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 30px);padding:12px 17px;border-radius:13px;background:#1b2638;border:1px solid #ffffff27;box-shadow:0 15px 45px #000b;color:#fff;font-size:12px;font-weight:800;text-align:center}.footer-note{text-align:center;color:#6f7d92;font-size:10px;margin-top:28px}
+@media(max-width:760px){.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:min(100% - 22px,600px);padding-top:13px}.topbar{margin-bottom:14px}.hero{padding:24px 0 14px}.hero-seal{width:80px;height:80px;font-size:42px;border-radius:25px}.hero p{font-size:13px}.mode-grid{gap:10px;margin:20px auto}.mode-card{padding:17px;border-radius:18px}.mode-card h2{font-size:16px}.mode-card p{font-size:11px}.join-panel{grid-template-columns:1fr 1fr;padding:15px}.join-panel .btn{grid-column:1/-1}.game-layout{grid-template-columns:1fr}.stage{padding:18px}.side-stack{grid-template-columns:1fr 1fr}.controls-panel,.feed-panel{grid-column:1/-1}.game-head{padding:13px}.lobby-bottom{align-items:stretch;flex-direction:column}.players-grid{gap:8px}.player-card{padding:13px;min-height:122px}.player-name{font-size:12px}.wallet-amount{font-size:24px}}
+@media(max-width:450px){.status-chip{font-size:8px;padding:6px 8px}.brand-name{font-size:12px}.brand-sub{font-size:8px}.mode-grid{grid-template-columns:1fr}.mode-card{display:grid;grid-template-columns:46px 1fr;column-gap:10px;align-items:center}.mode-icon{grid-row:1/4;margin:0;font-size:30px}.mode-label{align-self:end}.mode-card h2{margin:3px 0}.mode-card p{grid-column:2}.join-panel{grid-template-columns:1fr}.join-panel .btn{grid-column:auto}.setup-grid{grid-template-columns:1fr 1fr}.side-stack{grid-template-columns:1fr}.bid-options{grid-template-columns:repeat(2,minmax(0,1fr))}.game-head{align-items:flex-start}.game-topline{justify-content:flex-end}.room-actions .btn{flex:1}.room-code{letter-spacing:.15em}.players-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.player-card{padding:11px 8px}.player-avatar{font-size:23px}.wallet-small{font-size:10px}.player-meta{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🏛️</div><div><div class="brand-name">THE GRAND VAULT</div><div class="brand-sub">THE DELUXE AUCTION PARTY</div></div></div>
+    <div class="status-chip"><span class="status-dot"></span><span id="topStatus">READY TO PLAY</span></div>
+  </header>
+
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="hero-seal">🔐</div>
+      <div class="eyebrow">✦ THE VAULT IS OPEN ✦</div>
+      <h1>THE GRAND VAULT</h1>
+      <p>A live treasure auction for up to three players. Battle for legendary objects, manage your own virtual fortune and prove you have the sharpest bidding strategy.</p>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-card" onclick="openSetup('notv')"><div class="mode-icon">📱</div><div class="mode-label">NO TV NEEDED</div><h2>Everyone on a phone</h2><p>One phone hosts and plays as Player 1. Everyone sees the same auction, with a separate wallet on each device.</p></button>
+      <button class="mode-card" onclick="openSetup('tv')"><div class="mode-icon">📺</div><div class="mode-label">BIG SCREEN MODE</div><h2>TV + player phones</h2><p>Use a TV or laptop as the shared auction display. Up to three players bid privately from their own phones.</p></button>
+      <button class="mode-card" onclick="openLocalSetup()"><div class="mode-icon">🤝</div><span class="mode-label">ONE DEVICE · OFFLINE</span><h2>Pass &amp; Play</h2><p>Three players share one phone or tablet. Pass the device after each move; each player gets a separate virtual wallet and collection.</p></button>
+    </div>
+    <div class="panel join-panel">
+      <div class="field-group"><label for="joinCode">Room code</label><input id="joinCode" class="field code-field" maxlength="5" placeholder="ABCDE" autocomplete="off"></div>
+      <div class="field-group"><label for="joinName">Your player name</label><input id="joinName" class="field" maxlength="14" placeholder="Enter your name" autocomplete="nickname"></div>
+      <button class="btn btn-green" onclick="joinRoom()">JOIN AUCTION ↗</button>
+    </div>
+    <div class="footer-note">VIRTUAL CURRENCY ONLY · NO REAL MONEY · BUILT FOR PARTY PLAY</div>
+  </section>
+
+  <section id="setup" class="screen">
+    <div class="panel form-shell">
+      <button class="back" onclick="goHome()">← Back to home</button>
+      <div class="section-head"><div><div class="eyebrow" id="setupMode">NO-TV MODE</div><h2>Create your vault</h2></div><div style="font-size:30px">🗝️</div></div>
+      <div class="field-group"><label for="hostName">Your name</label><input id="hostName" class="field" maxlength="14" placeholder="Vault Master"></div>
+      <div class="setup-grid">
+        <div class="field-group"><label for="startingCash">Starting virtual cash</label><select id="startingCash" class="field"><option value="15000">$15,000</option><option value="25000" selected>$25,000</option><option value="40000">$40,000</option><option value="60000">$60,000</option></select></div>
+        <div class="field-group"><label for="roundCount">Auction lots</label><select id="roundCount" class="field"><option value="8">8 lots</option><option value="12" selected>12 lots</option><option value="15">15 lots</option></select></div>
+        <div class="field-group"><label for="roundTimer">Seconds per lot</label><select id="roundTimer" class="field"><option value="12">12 seconds</option><option value="16" selected>16 seconds</option><option value="20">20 seconds</option><option value="25">25 seconds</option></select></div>
+        <div class="field-group"><label for="playerLimit">Players</label><select id="playerLimit" class="field"><option value="2">2 players</option><option value="3" selected>3 players</option></select></div>
+      </div>
+      <p class="helper" id="setupHint">In no-TV mode, your device becomes Player 1 and also controls the auction. Other players join with your room code.</p>
+      <button class="btn btn-gold" style="width:100%;margin-top:18px" onclick="createRoom()">CREATE YOUR VAULT →</button>
+    </div>
+  </section>
+
+  <section id="localSetup" class="screen">
+    <div class="panel form-shell">
+      <button class="back" onclick="goHome()">← Back to home</button>
+      <div class="section-head"><div><div class="eyebrow">ONE DEVICE · LOCAL PLAY</div><h2>Set up Pass &amp; Play</h2></div><div style="font-size:30px">🤝</div></div>
+      <p class="helper" style="margin:-4px 0 16px">Add three players. After each bid or fold, pass the device to the next player. Their personal wallet and collection will be shown when it is their turn.</p>
+      <div class="setup-grid" style="grid-template-columns:1fr">
+        <div class="field-group"><label for="localName1">Player 1 name</label><input id="localName1" class="field" maxlength="14" value="Player 1"></div>
+        <div class="field-group"><label for="localName2">Player 2 name</label><input id="localName2" class="field" maxlength="14" value="Player 2"></div>
+        <div class="field-group"><label for="localName3">Player 3 name</label><input id="localName3" class="field" maxlength="14" value="Player 3"></div>
+      </div>
+      <div class="setup-grid">
+        <div class="field-group"><label for="localCash">Starting virtual cash</label><select id="localCash" class="field"><option value="15000">$15,000</option><option value="25000" selected>$25,000</option><option value="40000">$40,000</option><option value="60000">$60,000</option></select></div>
+        <div class="field-group"><label for="localRounds">Auction lots</label><select id="localRounds" class="field"><option value="8">8 lots</option><option value="12" selected>12 lots</option><option value="15">15 lots</option></select></div>
+      </div>
+      <div class="field-group"><label for="localTimer">Seconds per lot</label><select id="localTimer" class="field"><option value="12">12 seconds</option><option value="16" selected>16 seconds</option><option value="20">20 seconds</option><option value="25">25 seconds</option></select></div>
+      <button class="btn btn-gold" style="width:100%;margin-top:18px" onclick="startLocalGame()">START PASS &amp; PLAY →</button>
+    </div>
+  </section>
+
+  <section id="lobby" class="screen">
+    <div class="panel lobby-head"><div><div class="muted" style="font-size:10px;font-weight:900;letter-spacing:.13em" id="lobbyMode">NO-TV SHARED AUCTION</div><div class="vault-title">THE GRAND VAULT</div></div><button class="btn btn-dark btn-small" onclick="leaveRoom()">Exit room</button></div>
+    <div class="panel room-panel">
+      <div class="muted" style="font-size:10px;font-weight:900;letter-spacing:.15em">YOUR PRIVATE ROOM CODE</div>
+      <div class="room-code" id="roomCode">-----</div>
+      <div class="room-actions"><button class="btn btn-gold btn-small" onclick="copyRoomCode()">COPY CODE</button><button class="btn btn-dark btn-small" onclick="copyInvite()">COPY INVITE LINK</button></div>
+      <p class="helper" id="lobbyInstructions" style="margin:15px auto 0">Share this code with the other players.</p>
+      <p id="connectionStatus" style="font-size:11px;color:var(--mint);font-weight:800;margin:11px 0 0">Connecting…</p>
+    </div>
+    <div class="section-head"><div><div class="eyebrow">THE PLAYER LINE-UP</div><h2 style="font:800 22px Cinzel,serif;margin:8px 0 0">Players <span id="playerCount" class="gold">0/3</span></h2></div><div class="tag">SEPARATE WALLETS</div></div>
+    <div id="lobbyPlayers" class="players-grid"></div>
+    <div class="panel lobby-bottom"><p id="lobbyExplain">Everyone has their own virtual cash balance. When someone wins an item, only that player's wallet is charged and the item goes into their personal collection.</p><button id="addBotButton" class="btn btn-dark" onclick="addAIBidder()">+ ADD AI BIDDER</button><button id="startButton" class="btn btn-gold" onclick="startAuction()" disabled>WAITING FOR PLAYERS…</button></div>
+  </section>
+
+  <section id="game" class="screen">
+    <header class="panel game-head">
+      <div><div class="muted" style="font-size:9px;font-weight:900;letter-spacing:.16em" id="gameMode">LIVE AUCTION</div><div class="vault-title">THE GRAND VAULT</div></div>
+      <div class="game-topline"><span class="tag" id="roundLabel">LOT 1 / 12</span><button class="btn btn-dark btn-small" id="soundButton" onclick="toggleSound()">🔊 SOUND</button><button class="btn btn-dark btn-small" onclick="leaveRoom()">EXIT</button></div>
+    </header>
+    <div class="game-layout">
+      <div>
+        <article class="panel stage">
+          <div class="stage-top"><span id="rarity" class="rarity Legendary">LEGENDARY</span><span id="category" class="category">ROYAL RELIC</span><span id="timer" class="timer-pill">16s</span></div>
+          <div class="timer-track"><div id="timerBar" class="timer-fill"></div></div>
+          <div id="itemEmoji" class="item-emoji">👑</div>
+          <h2 id="itemName" class="item-name">Crown of the Lost King</h2>
+          <p id="itemDesc" class="item-desc">A royal treasure with a mysterious past.</p>
+          <div class="price-card"><div class="price-label" id="priceLabel">CURRENT HIGH BID</div><div id="currentBid" class="price-value">$1,000</div><div id="leader" class="price-sub">Opening price — no bids yet</div></div>
+          <div class="auctioneer"><span style="margin-right:6px">🎩</span><span id="auctioneer">Baron Von Bid is ready to begin.</span></div>
+          <div id="soldBanner" class="sold-banner hidden"></div>
+        </article>
+        <section class="panel controls-panel" id="controlsPanel">
+          <div class="panel-title"><h3>⚡ Place your bid</h3><span class="mini-tag" id="bidStatus">YOUR MOVE</span></div>
+          <div id="bidControls">
+            <div class="bid-options">
+              <button id="bid250" class="bid-btn" onclick="sendBid(250)"><strong>+$250</strong><span id="next250">NEXT $1,250</span></button>
+              <button id="bid500" class="bid-btn primary" onclick="sendBid(500)"><strong>+$500</strong><span id="next500">NEXT $1,500</span></button>
+              <button id="bid1000" class="bid-btn" onclick="sendBid(1000)"><strong>+$1,000</strong><span id="next1000">NEXT $2,000</span></button>
+              <button id="bid5000" class="bid-btn" onclick="sendBid(5000)"><strong>+$5,000</strong><span id="next5000">NEXT $6,000</span></button>
+            </div>
+            <div class="control-bottom"><button id="bidAll" class="btn btn-red" onclick="sendAllIn()">🔥 ALL-IN</button><button id="foldButton" class="btn btn-dark" onclick="fold()">🏳 FOLD THIS LOT</button></div>
+            <p id="bidHelp" class="bid-help">Choose an amount to raise the bid. Your virtual wallet is charged only if you win.</p>
+          </div>
+          <div id="displayOnly" class="display-note hidden">📺 <b>Shared display mode.</b> This screen shows the live auction. Players use their own phones to bid, and their wallets stay private to their devices.</div>
+          <div id="hostControls" class="host-controls hidden"><button id="pauseButton" class="btn btn-dark btn-small" onclick="togglePause()">Ⅱ PAUSE CLOCK</button><button class="btn btn-dark btn-small" onclick="skipLot()">SKIP LOT ↷</button></div>
+        </section>
+      </div>
+      <aside class="side-stack">
+        <section class="panel wallet-panel" id="walletPanel">
+          <div class="panel-title"><h3>💼 Your personal vault</h3><span class="mini-tag">VIRTUAL</span></div>
+          <div id="myCash" class="wallet-amount">$25,000</div><div class="wallet-caption"><span id="myItemCount">0</span> items collected · <span id="mySpent">$0</span> spent</div>
+          <div id="myItems" class="collection"><span class="collection-empty">Your collection is empty. Win your first treasure!</span></div>
+        </section>
+        <section class="panel players-panel"><div class="panel-title"><h3>🏅 Live standings</h3><span class="mini-tag">LIVE</span></div><div id="standings" class="players-list"></div></section>
+        <section class="panel feed-panel"><div class="panel-title"><h3>📜 Auction log</h3><span class="tag">LATEST</span></div><div id="eventFeed" class="feed"><div class="feed-line">The auction is getting ready…</div></div></section>
+      </aside>
+    </div>
+  </section>
+
+  <section id="final" class="screen">
+    <div class="panel final-hero"><div class="trophy">🏆</div><div class="eyebrow">THE LAST GAVEL HAS FALLEN</div><h2>AUCTION COMPLETE</h2><p class="muted" style="margin:0">The champion is decided by the number of treasures collected. Remaining virtual cash breaks a tie.</p></div>
+    <div id="finalStandings" class="final-grid"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px"><button id="againButton" class="btn btn-gold" onclick="playAgain()">NEW AUCTION ↻</button><button class="btn btn-dark" onclick="leaveRoom()">MAIN MENU</button></div>
+  </section>
+</div>
+<div id="passModal" class="modal-backdrop hidden"><div class="panel modal"><div style="font-size:36px">📲</div><div class="eyebrow" style="margin:12px 0 8px">PASS THE DEVICE</div><h2 id="passTitle" class="display gold" style="font-size:24px;margin:0 0 8px">Pass to Player 1</h2><p id="passText" class="muted" style="font-size:12px;line-height:1.6;margin:0 0 18px">When the next player is ready, continue.</p><button class="btn btn-gold" style="width:100%" onclick="dismissPassModal()">I'M READY →</button></div></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const AVATARS=['🦁','🦊','🐼','🐯','🐸','🐵','🐺','🐲','🦄','🐻','🦉','🐙'];
+const CATALOG=[
+ {emoji:'👑',name:'Crown of the Lost King',desc:'A royal crown with a mysterious sparkle and a very long history.',rarity:'Legendary',category:'Royal',start:2500},
+ {emoji:'🚀',name:'Pocket Rocket',desc:'A tiny rocket. The instruction manual is mostly apologies.',rarity:'Epic',category:'Technology',start:1500},
+ {emoji:'💎',name:'The Singing Diamond',desc:'It hums whenever someone says the word “auction”.',rarity:'Legendary',category:'Jewellery',start:2500},
+ {emoji:'🦖',name:'Mini T-Rex',desc:'A prehistoric friend with a very modern attitude.',rarity:'Rare',category:'Collectible',start:1000},
+ {emoji:'🏎️',name:'Golden Race Car',desc:'Fast, shiny and definitely too small to drive.',rarity:'Epic',category:'Vehicle',start:1500},
+ {emoji:'🗝️',name:'Key to Nowhere',desc:'Nobody knows what it opens. That has not stopped the bidding.',rarity:'Rare',category:'Mystery',start:1000},
+ {emoji:'🧪',name:'Wizard’s Potion',desc:'May grant wisdom, bubbles or temporary hiccups.',rarity:'Common',category:'Magic',start:500},
+ {emoji:'🛸',name:'Alien Teacup',desc:'Perfect for visitors from very, very far away.',rarity:'Rare',category:'Curiosity',start:1000},
+ {emoji:'🎸',name:'Rockstar Guitar',desc:'One chord can summon a dramatic spotlight.',rarity:'Epic',category:'Music',start:1500},
+ {emoji:'🧸',name:'Royal Teddy Bear',desc:'Soft, regal and fiercely protective of snacks.',rarity:'Common',category:'Collectible',start:500},
+ {emoji:'⌚',name:'Time-Twisting Watch',desc:'It is always five minutes late, even in the future.',rarity:'Legendary',category:'Technology',start:2500},
+ {emoji:'🪄',name:'The Wand of Oops',desc:'Turns small mistakes into much more interesting ones.',rarity:'Rare',category:'Magic',start:1000},
+ {emoji:'🦚',name:'Peacock Feather',desc:'A feather with an extraordinary sense of importance.',rarity:'Common',category:'Nature',start:500},
+ {emoji:'🏆',name:'Almost-Perfect Trophy',desc:'Awarded for being nearly the best at something.',rarity:'Epic',category:'Award',start:1500},
+ {emoji:'📜',name:'Ancient Secret Scroll',desc:'The secret is written in extremely tiny letters.',rarity:'Rare',category:'Mystery',start:1000},
+ {emoji:'🐉',name:'Dragon Egg',desc:'It occasionally wiggles. Nobody knows what is inside.',rarity:'Legendary',category:'Mythical',start:2500},
+ {emoji:'🧭',name:'Compass of Chaos',desc:'It points towards your next questionable decision.',rarity:'Rare',category:'Explorer',start:1000},
+ {emoji:'🌙',name:'Moonstone Orb',desc:'A glowing orb that looks expensive. It probably is.',rarity:'Epic',category:'Magic',start:1500},
+ {emoji:'🦜',name:'Pirate Parrot',desc:'Repeats every bid, but somehow makes it sound higher.',rarity:'Common',category:'Pet',start:500},
+ {emoji:'🛡️',name:'Shield of Champions',desc:'A heroic shield with a few suspicious dents.',rarity:'Epic',category:'Armour',start:1500},
+ {emoji:'🎭',name:'Mask of Mystery',desc:'Nobody knows who wore it, or why it is smiling.',rarity:'Rare',category:'Artifact',start:1000},
+ {emoji:'🌋',name:'Pocket Volcano',desc:'Small enough to hold. Probably best not to shake it.',rarity:'Legendary',category:'Nature',start:2500},
+ {emoji:'🪙',name:'Lucky Golden Coin',desc:'It always lands heads. Or so the seller claims.',rarity:'Common',category:'Fortune',start:500},
+ {emoji:'🧸',name:'The Collector’s Bear',desc:'A limited-edition bear that takes collecting very seriously.',rarity:'Rare',category:'Collectible',start:1000}
+];
+const $=id=>document.getElementById(id);
+let mode='notv',role=null,peer=null,hostConn=null,connections={},roomCode='',myId=null,hostId=null,game=null,timer=null,nextLotTimeout=null,botTimer=null,toastTimer=null,lastBeep=0,soundOn=true,joinTimeout=null,peerLoadPromise=null;
+const INCREMENTS=[250,500,1000,5000];
+function show(screen){document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===screen));window.scrollTo({top:0,behavior:'smooth'});}
+function setStatus(s){$('topStatus').textContent=s;}
+function notify(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2800);}
+function money(n){return '$'+Math.max(0,Math.floor(Number(n)||0)).toLocaleString('en-US');}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function randomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
+function openSetup(selected){mode=selected;$('setupMode').textContent=selected==='notv'?'NO-TV · HOST PLAYS':'TV MODE · DISPLAY HOST';$('hostName').value=selected==='notv'?'Player 1':'Auction Host';$('setupHint').textContent=selected==='notv'?'Your phone becomes Player 1 and also hosts the auction. Two other people can join from their phones.':'This device is the shared display only. Up to three players join from their own phones to bid.';show('setup');}
+function openLocalSetup(){mode='local';show('localSetup');setStatus('LOCAL PASS & PLAY');}
+function startLocalGame(){
+ cleanupConnection();role='local';mode='local';myId='local-1';roomCode='';connections={};
+ const cash=Number($('localCash').value),rounds=Number($('localRounds').value),seconds=Number($('localTimer').value);
+ game={phase:'lobby',noTvMode:false,localMode:true,startingCash:cash,totalRounds:rounds,seconds,playerLimit:3,round:-1,players:[],deck:[],item:null,startBid:0,bid:0,leaderId:null,time:seconds,maxTime:seconds,lastSale:null,paused:false,events:[],dialogue:'Welcome to the local auction!'};
+ const names=[$('localName1').value.trim()||'Player 1',$('localName2').value.trim()||'Player 2',$('localName3').value.trim()||'Player 3'];
+ names.forEach((name,i)=>game.players.push(makePlayer('local-'+(i+1),name,AVATARS[i],false,cash)));
+ game.deck=[...CATALOG].sort(()=>Math.random()-.5).slice(0,game.totalRounds);game.players.forEach(p=>{p.cash=cash;p.spent=0;p.items=[];p.folded=false;});game.events=[];addEvent('Pass & Play started with three players.');game.round=-1;show('game');setStatus('LOCAL PASS & PLAY');nextLot();
+}
+function showPassModal(title,message){$('passTitle').textContent=title;$('passText').textContent=message;$('passModal').classList.remove('hidden');}
+function dismissPassModal(){$('passModal').classList.add('hidden');}
+function advanceLocalTurn(previousId){
+ if(role!=='local'||!game)return;const list=game.players,idx=Math.max(0,list.findIndex(p=>p.id===previousId));let next=null;
+ for(let step=1;step<=list.length;step++){const candidate=list[(idx+step)%list.length];if(!candidate.folded&&candidate.id!==game.leaderId){next=candidate;break;}}
+ if(next){myId=next.id;showPassModal('Pass the device to '+next.name,'It is '+next.name+'’s turn. Their wallet and items are now active.');}
+ else{myId=game.leaderId||previousId;notify('No other players can bid on this lot.');}
+}
+function goHome(){show('home');setStatus('READY TO PLAY');}
+function makePlayer(id,name,avatar,isHost=false,cash=25000){return{id,name:String(name||'Player').slice(0,14),avatar:AVATARS.includes(avatar)||avatar==='🤖'?avatar:'🎮',isHost,isBot:false,cash,spent:0,items:[],folded:false,connected:true};}
+function addEvent(text){if(!game)return;game.events.unshift({text,at:Date.now()});game.events=game.events.slice(0,8);}
+function loadPeerJS(){
+ if(window.Peer)return Promise.resolve();if(peerLoadPromise)return peerLoadPromise;
+ peerLoadPromise=new Promise((resolve,reject)=>{const urls=['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'];let index=0;const attempt=()=>{if(window.Peer){resolve();return;}if(index>=urls.length){peerLoadPromise=null;reject(new Error('PeerJS unavailable'));return;}const script=document.createElement('script');script.src=urls[index++];script.onload=()=>window.Peer?resolve():attempt();script.onerror=attempt;document.head.appendChild(script);};attempt();});return peerLoadPromise;
+}
+function createRoom(){
+ if(!window.Peer){notify('Loading multiplayer…');loadPeerJS().then(createRoom).catch(()=>notify('Could not load multiplayer. Check your internet connection.'));return;}
+ cleanupConnection();role='host';roomCode=randomCode();hostId='gvault-'+roomCode.toLowerCase();myId=null;connections={};
+ const cash=Number($('startingCash').value),rounds=Number($('roundCount').value),seconds=Number($('roundTimer').value),limit=Number($('playerLimit').value);
+ game={phase:'lobby',noTvMode:mode==='notv',startingCash:cash,totalRounds:rounds,seconds,playerLimit:limit,round:-1,players:[],deck:[],item:null,startBid:0,bid:0,leaderId:null,time:seconds,maxTime:seconds,dialogue:'Baron Von Bid is polishing the gavel.',lastSale:null,paused:false,events:[]};
+ if(mode==='notv'){myId='host-local';game.players.push(makePlayer(myId,$('hostName').value.trim()||'Player 1',AVATARS[0],true,cash));}
+ show('lobby');setStatus('CREATING ROOM');$('roomCode').textContent=roomCode;$('lobbyMode').textContent=mode==='notv'?'NO-TV · HOST IS PLAYER 1':'TV DISPLAY · PLAYERS USE PHONES';$('lobbyInstructions').textContent=mode==='notv'?'Share your code with the other players. You are already Player 1.':'Keep this screen open as the shared stage. Players join from their own phones.';$('connectionStatus').textContent='Starting room connection…';renderLobby();
+ try{peer=new Peer(hostId,{debug:0});}catch(e){notify('Could not create a room. Please refresh and try again.');return;}
+ peer.on('open',()=>{setStatus('ROOM ONLINE');$('connectionStatus').textContent='Room is online. Waiting for players.';notify('Your vault is open. Room '+roomCode);});
+ peer.on('connection',conn=>{connections[conn.peer]=conn;conn.on('data',msg=>hostMessage(conn,msg));conn.on('close',()=>{delete connections[conn.peer];if(!game)return;const p=game.players.find(x=>x.id===conn.peer);if(p){p.connected=false;addEvent(p.name+' disconnected');broadcast();renderLobby();}});conn.on('error',()=>notify('A player connection had an error.'));});
+ peer.on('error',e=>{const msg=e.type==='unavailable-id'?'That room code is already in use. Create a new room.':'Connection problem ('+e.type+'). Try again.';$('connectionStatus').textContent=msg;notify(msg);setStatus('CONNECTION ISSUE');});
+}
+function joinRoom(){
+ const code=$('joinCode').value.trim().toUpperCase(),name=$('joinName').value.trim();
+ if(!/^[A-HJ-NP-Z2-9]{5}$/.test(code)){notify('Enter the 5-character room code.');$('joinCode').focus();return;}
+ if(!name){notify('Enter your player name first.');$('joinName').focus();return;}
+ if(!window.Peer){notify('Loading multiplayer…');loadPeerJS().then(joinRoom).catch(()=>notify('Could not load multiplayer. Check your internet connection.'));return;}
+ cleanupConnection();roomCode=code;role='player';myId=null;mode='notv';show('lobby');setStatus('JOINING ROOM');$('roomCode').textContent=code;$('lobbyMode').textContent='CONNECTING TO VAULT';$('lobbyInstructions').textContent='Connecting to the host. Keep this page open.';$('connectionStatus').textContent='Contacting host…';
+ try{peer=new Peer({debug:0});}catch(e){notify('Could not start the connection.');return;}
+ peer.on('open',()=>{hostConn=peer.connect('gvault-'+code.toLowerCase(),{reliable:true});hostConn.on('open',()=>{myId=peer.id;hostConn.send({type:'JOIN',name:name.slice(0,14),avatar:AVATARS[Math.floor(Math.random()*AVATARS.length)]});$('connectionStatus').textContent='Connected. Waiting for the host…';setStatus('CONNECTED');clearTimeout(joinTimeout);});hostConn.on('data',clientMessage);hostConn.on('close',()=>{notify('The host connection closed.');$('connectionStatus').textContent='Host connection closed.';setStatus('DISCONNECTED');});hostConn.on('error',()=>notify('Could not connect to the host.'));clearTimeout(joinTimeout);joinTimeout=setTimeout(()=>{if(!game){$('connectionStatus').textContent='No response. Check the code and try again.';notify('The room did not respond.');}},10000);});
+ peer.on('error',e=>{$('connectionStatus').textContent='Could not connect ('+e.type+').';notify('Room not found or connection failed.');setStatus('CONNECTION ISSUE');});
+}
+function hostMessage(conn,msg){
+ if(!msg||!game)return;
+ if(msg.type==='JOIN'){
+   if(game.phase!=='lobby'){conn.send({type:'ERROR',message:'The auction has already started.'});return;}
+   const existing=game.players.find(p=>p.id===conn.peer);if(existing){existing.connected=true;sendState(conn);renderLobby();return;}
+   if(game.players.length>=game.playerLimit){conn.send({type:'ERROR',message:'This room is full.'});return;}
+   const player=makePlayer(conn.peer,msg.name||'Player',msg.avatar||'🎮',false,game.startingCash);game.players.push(player);addEvent(player.name+' joined the vault');
+   conn.send({type:'WELCOME',myId:conn.peer,mode:mode,roomCode:roomCode});broadcast();renderLobby();notify(player.name+' joined the auction');
+ }else if(msg.type==='BID'){
+   const inc=INCREMENTS.includes(Number(msg.increment))?Number(msg.increment):500;processBid(conn.peer,inc,false);
+ }else if(msg.type==='ALLIN'){processBid(conn.peer,0,true);}
+ else if(msg.type==='FOLD'){processFold(conn.peer);}
+ }
+function clientMessage(msg){
+ if(!msg)return;
+ if(msg.type==='ERROR'){notify(msg.message||'Unable to join.');$('connectionStatus').textContent=msg.message||'Unable to join.';return;}
+ if(msg.type==='WELCOME'){myId=msg.myId;mode=msg.mode;roomCode=msg.roomCode;return;}
+ if(msg.type==='STATE'){game=msg.state;clearTimeout(joinTimeout);renderFromState();}
+}
+function publicState(){return JSON.parse(JSON.stringify(game));}
+function sendState(conn){if(conn&&conn.open)conn.send({type:'STATE',state:publicState()});}
+function broadcast(){if(!game)return;if(role==='local'){renderFromState();return;}if(role!=='host')return;const state=publicState();Object.values(connections).forEach(c=>{if(c&&c.open)c.send({type:'STATE',state});});renderFromState();}
+function renderLobby(){
+ if(!game)return;$('playerCount').textContent=game.players.length+'/'+game.playerLimit;$('lobbyPlayers').innerHTML='';
+ for(let i=0;i<game.playerLimit;i++){
+  const p=game.players[i],card=document.createElement('div');card.className='player-card';
+  if(p){card.innerHTML=`<div class="player-avatar">${safe(p.avatar)}</div><div class="player-name">${safe(p.name)}${p.id===myId?' (You)':''}</div><div class="player-meta">${p.isBot?'AI BIDDER':p.isHost?'HOST · PLAYER 1':p.connected?'CONNECTED':'DISCONNECTED'}</div><div class="wallet-small">${money(p.cash)} virtual</div>`;}
+  else{card.innerHTML='<div class="player-avatar">👤</div><div class="player-name">Waiting for player…</div><div class="player-meta">Share the room code</div><div class="wallet-small">Slot available</div>';}
+  $('lobbyPlayers').appendChild(card);
+ }
+ const ready=game.players.length>=2&&game.players.some(p=>!p.isBot)&&game.players.every(p=>p.connected);$('startButton').disabled=role!=='host'||!ready;$('addBotButton').classList.toggle('hidden',role!=='host'||game.players.length>=game.playerLimit||game.players.some(p=>p.isBot)||(mode==='tv'&&!game.players.some(p=>!p.isBot)));$('startButton').disabled=role!=='host'||!ready;$('startButton').textContent=role!=='host'?'WAITING FOR HOST…':ready?'START AUCTION →':`WAITING FOR ${Math.max(0,2-game.players.length)} MORE PLAYER(S)…`;
+}
+function addAIBidder(){
+ if(role!=='host'||!game||game.phase!=='lobby')return;
+ if(game.players.length>=game.playerLimit||game.players.some(p=>p.isBot)){notify('No AI seat is available.');return;}
+ if(mode==='tv'&&!game.players.some(p=>!p.isBot)){notify('At least one real player must join first.');return;}
+ const bot=makePlayer('bot-'+Date.now(),'Vault Bot','🤖',false,game.startingCash);bot.isBot=true;game.players.push(bot);addEvent('Vault Bot joined as an AI bidder.');renderLobby();broadcast();notify('Vault Bot joined the auction.');
+}
+function scheduleBotTurn(){
+ if(role!=='host'||!game||game.phase!=='bidding'||game.paused)return;clearTimeout(botTimer);
+ const bot=game.players.find(p=>p.isBot&&!p.folded&&p.id!==game.leaderId&&p.cash>=game.startBid);if(!bot)return;
+ botTimer=setTimeout(()=>{
+  if(!game||game.phase!=='bidding'||game.paused||bot.id===game.leaderId||bot.folded)return;
+  const minimum=game.leaderId?game.bid+250:game.startBid;
+  if(bot.cash<minimum){processFold(bot.id);return;}
+  const rarityFactor={Common:.48,Rare:.57,Epic:.67,Legendary:.78}[game.item.rarity]||.55;
+  const pressure=game.leaderId?game.bid/Math.max(1,bot.cash):game.startBid/Math.max(1,bot.cash);
+  const willingness=Math.max(.12,rarityFactor-pressure*.55);
+  if(Math.random()>willingness){processFold(bot.id);return;}
+  const available=game.leaderId?INCREMENTS.filter(v=>game.bid+v<=bot.cash):[250,500,1000,5000];
+  const chosen=available.length?available[Math.floor(Math.random()*available.length)]:0;
+  if(game.leaderId&&!chosen){processFold(bot.id);return;}
+  processBid(bot.id,chosen||500,false);
+ },1200+Math.floor(Math.random()*1500));
+}
+function startAuction(){
+ if(role!=='host'||!game||game.players.length<2||game.players.some(p=>!p.connected))return;
+ game.deck=[...CATALOG].sort(()=>Math.random()-.5).slice(0,game.totalRounds);game.players.forEach(p=>{p.cash=game.startingCash;p.spent=0;p.items=[];p.folded=false;});game.round=-1;game.events=[];addEvent('The vault doors opened. Let the bidding begin!');show('game');nextLot();
+}
+function nextLot(){
+ if(!['host','local'].includes(role)||!game)return;clearInterval(timer);clearTimeout(nextLotTimeout);clearTimeout(botTimer);game.round++;
+ if(game.round>=game.totalRounds){finishGame();return;}
+ const item=game.deck[game.round];game.item={...item};game.startBid=item.start;game.bid=item.start;game.leaderId=null;game.time=game.seconds;game.maxTime=game.seconds;game.lastSale=null;game.paused=false;game.players.forEach(p=>p.folded=false);game.phase='bidding';game.dialogue=`Opening at ${money(game.startBid)}. Who wants this treasure?`;addEvent('Lot '+(game.round+1)+': '+item.name+' entered the auction');broadcast();if(role==='local'){const active=game.players[game.round%game.players.length]||game.players[0];myId=active.id;showPassModal('Pass the device to '+active.name,'A new lot is open. '+active.name+' starts this round. The first bidder rotates each lot.');}timer=setInterval(tick,1000);if(role==='host')scheduleBotTurn();
+}
+function tick(){if(!game||game.phase!=='bidding'||game.paused)return;game.time=Math.max(0,game.time-1);if(game.time<=5&&game.time>0&&game.time!==lastBeep){lastBeep=game.time;beep(game.time<=3?760:500,.08);}if(game.time===8)game.dialogue=game.leaderId?`Going once at ${money(game.bid)}. Any challengers?`:'The opening price is waiting for a bidder!';if(game.time===3)game.dialogue='Going TWICE! Last chance!';if(game.time<=0){clearInterval(timer);sellLot();return;}broadcast();}
+function processBid(id,increment,allIn){
+ if(!['host','local'].includes(role)||!game||game.phase!=='bidding'||game.paused)return;
+ const p=game.players.find(x=>x.id===id);if(!p||!p.connected||p.folded||game.leaderId===id)return;
+ const target=allIn?p.cash:(game.leaderId?game.bid+increment:game.startBid);
+ if(!Number.isFinite(target)||target>p.cash||target<=0||(game.leaderId&&target<=game.bid)||(!game.leaderId&&target<game.startBid)){if(id===myId)notify('Not enough virtual cash for that bid.');return;}
+ game.bid=target;game.leaderId=id;game.time=Math.min(game.maxTime,Math.max(game.time,9));game.dialogue=`${p.name} bids ${money(target)}! Do I hear more?`;addEvent(p.name+' bid '+money(target));if(role==='local')advanceLocalTurn(id);broadcast();beep(620,.07);if(role==='host')scheduleBotTurn();
+}
+function processFold(id){if(!['host','local'].includes(role)||!game||game.phase!=='bidding')return;const p=game.players.find(x=>x.id===id);if(!p||p.folded||p.id===game.leaderId)return;p.folded=true;game.dialogue=p.name+' has folded on this lot.';addEvent(p.name+' folded');if(role==='local')advanceLocalTurn(id);broadcast();if(role==='host')scheduleBotTurn();}
+function sellLot(){
+ if(!['host','local'].includes(role)||!game)return;clearTimeout(botTimer);game.phase='sold';game.paused=false;const winner=game.players.find(p=>p.id===game.leaderId);
+ if(winner&&winner.cash>=game.bid){winner.cash-=game.bid;winner.spent+=game.bid;winner.items.push({emoji:game.item.emoji,name:game.item.name,paid:game.bid,rarity:game.item.rarity});game.lastSale={winnerId:winner.id,winnerName:winner.name,price:game.bid,itemName:game.item.name};game.dialogue=`SOLD to ${winner.name} for ${money(game.bid)}!`;addEvent(winner.name+' won '+game.item.name+' for '+money(game.bid));beep(880,.18);}
+ else{game.lastSale=null;game.dialogue='No bids. This treasure returns to the vault.';addEvent(game.item.name+' went unsold');}
+ broadcast();nextLotTimeout=setTimeout(()=>{if(game&&game.phase==='sold')nextLot();},2800);
+}
+function finishGame(){clearInterval(timer);clearTimeout(nextLotTimeout);clearTimeout(botTimer);dismissPassModal();game.phase='gameover';game.dialogue='The final gavel has fallen!';addEvent('The auction is complete');broadcast();show('final');renderFinal();setStatus('AUCTION COMPLETE');}
+function sendBid(inc){if(!game||game.phase!=='bidding'||game.paused)return;if(role==='host'||role==='local')processBid(myId,inc,false);else if(hostConn&&hostConn.open)hostConn.send({type:'BID',increment:inc});}
+function sendAllIn(){if(!game||game.phase!=='bidding'||game.paused)return;if(role==='host'||role==='local')processBid(myId,0,true);else if(hostConn&&hostConn.open)hostConn.send({type:'ALLIN'});}
+function fold(){if(!game||game.phase!=='bidding'||game.paused)return;if(role==='host'||role==='local')processFold(myId);else if(hostConn&&hostConn.open)hostConn.send({type:'FOLD'});}
+function togglePause(){if(!['host','local'].includes(role)||!game||game.phase!=='bidding')return;game.paused=!game.paused;if(game.paused)clearTimeout(botTimer);if(game.paused){clearInterval(timer);game.dialogue='The auction clock is paused by the host.';addEvent('Host paused the auction');}else{game.dialogue='The clock is running again. Place your bids!';addEvent('Host resumed the auction');timer=setInterval(tick,1000);if(role==='host')scheduleBotTurn();}broadcast();}
+function skipLot(){if(!['host','local'].includes(role)||!game||!['bidding','sold'].includes(game.phase))return;clearInterval(timer);clearTimeout(nextLotTimeout);if(game.phase==='bidding'){game.phase='sold';game.lastSale=null;game.dialogue='The host moved to the next lot.';addEvent('Host skipped '+game.item.name);broadcast();}nextLot();}
+function renderFromState(){
+ if(!game)return;
+ if(game.phase==='lobby'){show('lobby');renderLobby();return;}
+ if(game.phase==='gameover'){show('final');renderFinal();return;}
+ show('game');const item=game.item||{};const me=game.players.find(p=>p.id===myId);if(role!=='local')dismissPassModal();const hostDisplay=role==='host'&&!myId;
+ $('gameMode').textContent=role==='local'?'PASS & PLAY · ONE SHARED DEVICE':game.noTvMode?'NO-TV · EVERY PHONE HAS THE LIVE STAGE':'TV MODE · SHARED AUCTION DISPLAY';$('roundLabel').textContent=`LOT ${game.round+1} / ${game.totalRounds}`;
+ $('rarity').textContent=item.rarity||'';$('rarity').className='rarity '+(item.rarity||'Common');$('category').textContent=(item.category||'').toUpperCase();$('itemEmoji').textContent=item.emoji||'🎁';$('itemName').textContent=item.name||'Auction lot';$('itemDesc').textContent=item.desc||'';
+ $('timer').textContent=game.phase==='sold'?'SOLD':game.paused?'PAUSED':`${game.time}s`;$('timer').classList.toggle('urgent',game.time<=5&&!game.paused);$('timerBar').style.width=`${Math.max(0,game.time/game.maxTime*100)}%`;$('timerBar').style.opacity=game.paused?'.35':'1';
+ $('priceLabel').textContent=game.leaderId?'CURRENT HIGH BID':'OPENING PRICE';$('currentBid').textContent=money(game.bid);const leader=game.players.find(p=>p.id===game.leaderId);$('leader').textContent=leader?`👑 ${leader.name} is currently winning`:'No bids yet — be the first!';$('auctioneer').textContent=game.paused?'Auction paused by the host.':(game.dialogue||'Baron Von Bid is watching…');
+ $('soldBanner').classList.toggle('hidden',game.phase!=='sold');if(game.phase==='sold')$('soldBanner').textContent=game.lastSale?`🎉 SOLD TO ${game.lastSale.winnerName.toUpperCase()} · ${money(game.lastSale.price)} PAID`:'NO BIDS · ITEM UNSOLD';
+ $('displayOnly').classList.toggle('hidden',hostDisplay);$('bidControls').classList.toggle('hidden',hostDisplay);$('walletPanel').classList.toggle('hidden',hostDisplay);$('controlsPanel').classList.toggle('hidden',hostDisplay&&mode==='tv');$('hostControls').classList.toggle('hidden',!['host','local'].includes(role));$('pauseButton').textContent=game.paused?'▶ RESUME CLOCK':'Ⅱ PAUSE CLOCK';
+ if(hostDisplay){$('displayOnly').classList.remove('hidden');$('controlsPanel').classList.remove('hidden');}
+ if(me){$('myCash').textContent=money(me.cash);$('myItemCount').textContent=me.items.length;$('mySpent').textContent=money(me.spent);$('myItems').innerHTML=me.items.length?me.items.map(x=>`<span class="collection-item" title="Paid ${money(x.paid)}">${safe(x.emoji)} ${safe(x.name)}</span>`).join(''):'<span class="collection-empty">Your collection is empty. Win your first treasure!</span>';}
+ $('standings').innerHTML=game.players.map(p=>{const own=p.id===myId;const cashText=own?money(p.cash):'HIDDEN';return `<div class="player-row ${p.id===game.leaderId?'leading':''} ${p.folded?'folded':''}"><div class="row-avatar">${safe(p.avatar)}</div><div class="row-info"><div class="row-name">${safe(p.name)}${own?' · YOU':''}</div><div class="row-sub">${p.folded?'FOLDED':p.id===game.leaderId?'HIGHEST BIDDER':p.items.length+' items'}${p.isBot?' · AI BIDDER':''}${!p.connected?' · OFFLINE':''}</div></div><div class="row-cash">${cashText}<div class="row-sub">${own?'YOUR CASH':'PRIVATE WALLET'}</div></div></div>`;}).join('');
+ const can=game.phase==='bidding'&&!game.paused&&me&&!me.folded&&game.leaderId!==myId;
+ for(const inc of INCREMENTS){const btn=$('bid'+inc);const target=game.leaderId?game.bid+inc:game.startBid;btn.disabled=!can||target>me.cash;$('next'+inc).textContent=game.leaderId?'NEXT '+money(target):'OPEN '+money(target);}
+ $('bidAll').disabled=!can||me.cash<=game.bid;$('bidAll').textContent=me?`🔥 ALL-IN · ${money(me.cash)}`:'🔥 ALL-IN';$('foldButton').disabled=!can;$('bidStatus').textContent=game.paused?'PAUSED':!me?'DISPLAY MODE':me.folded?'FOLDED':game.leaderId===myId?'YOU ARE LEADING':can?'YOUR MOVE':'WAITING';
+ $('bidHelp').textContent=hostDisplay?'This is the shared display. Players bid from their own devices.':role==='local'&&!me?'No active player can bid on this lot.':!me?'Waiting for your player details…':me.folded?'You folded this lot. Watch the auction, then bid on the next one.':game.leaderId===myId?(role==='local'?'You are leading. Pass & Play will wait for the other players.':'You are currently winning. You cannot bid against yourself.'):can?(role==='local'?'It is '+me.name+'’s turn. Your virtual wallet is active.':'Your bid is virtual. Your balance is only reduced when you win.'):'Bidding is unavailable right now.';
+ $('eventFeed').innerHTML=(game.events||[]).map(e=>`<div class="feed-line">${safe(e.text)}</div>`).join('')||'<div class="feed-line">The auction is getting ready…</div>';
+ if(['host','local'].includes(role)&&game.phase==='bidding')$('hostControls').classList.remove('hidden');else $('hostControls').classList.add('hidden');
+}
+function renderFinal(){
+ if(!game)return;const sorted=[...game.players].sort((a,b)=>b.items.length-a.items.length||b.cash-a.cash);const winner=sorted[0];
+ $('finalStandings').innerHTML=sorted.map((p,i)=>`<div class="panel final-card"><div class="rank">${['🥇','🥈','🥉'][i]||'🏅'}</div><div class="final-card-main"><div class="final-name">${safe(p.avatar)} ${safe(p.name)}${role!=='local'&&p.id===myId?' (You)':''}${i===0?' · CHAMPION':''}</div><div class="final-stats">${p.items.length} treasures · ${money(p.cash)} left · ${money(p.spent)} spent</div><div class="final-items">${p.items.map(x=>`<span class="collection-item">${safe(x.emoji)} ${safe(x.name)}</span>`).join('')||'<span class="collection-empty">No treasures collected</span>'}</div></div></div>`).join('');
+ $('againButton').classList.toggle('hidden',!['host','local'].includes(role));
+}
+function playAgain(){if(!['host','local'].includes(role)||!game)return;clearInterval(timer);clearTimeout(nextLotTimeout);game.round=-1;game.deck=[];game.item=null;game.players.forEach(p=>{p.cash=game.startingCash;p.spent=0;p.items=[];p.folded=false;});game.events=[];addEvent('A new auction is ready.');if(role==='local'){game.deck=[...CATALOG].sort(()=>Math.random()-.5).slice(0,game.totalRounds);myId=game.players[0].id;show('game');nextLot();}else{game.phase='lobby';show('lobby');renderLobby();broadcast();}}
+function copyRoomCode(){copyText(roomCode,'Room code copied.');}
+function inviteUrl(){const url=new URL(location.href);url.searchParams.set('room',roomCode);return url.toString();}
+function copyInvite(){copyText(inviteUrl(),'Invite link copied. Send it to the other players.');}
+async function copyText(value,success){try{await navigator.clipboard.writeText(value);notify(success);}catch(e){const input=document.createElement('textarea');input.value=value;document.body.appendChild(input);input.select();try{document.execCommand('copy');notify(success);}catch(err){notify('Copy failed. Code: '+roomCode);}input.remove();}}
+function toggleSound(){soundOn=!soundOn;$('soundButton').textContent=soundOn?'🔊 SOUND':'🔇 MUTED';notify(soundOn?'Sound on':'Sound muted');}
+function beep(freq=600,duration=.08){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.012);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration+.02);osc.onended=()=>ctx.close();}catch(e){}}
+function cleanupConnection(){clearInterval(timer);clearTimeout(nextLotTimeout);clearTimeout(botTimer);clearTimeout(joinTimeout);try{if(hostConn)hostConn.close();Object.values(connections).forEach(c=>{try{c.close();}catch(e){}});if(peer)peer.destroy();}catch(e){}peer=null;hostConn=null;connections={};}
+function leaveRoom(){cleanupConnection();dismissPassModal();game=null;role=null;myId=null;roomCode='';setStatus('READY TO PLAY');$('joinCode').value='';$('joinName').value='';show('home');}
+window.addEventListener('beforeunload',()=>{clearInterval(timer);clearTimeout(nextLotTimeout);if(peer)peer.destroy();});
+// Allow invite links to pre-fill the room code automatically.
+(()=>{const code=new URLSearchParams(location.search).get('room');if(code&&/^[A-HJ-NP-Z2-9]{5}$/i.test(code)){$('joinCode').value=code.toUpperCase();$('joinName').focus();}})();
+</script>
+</body>
+</html>
